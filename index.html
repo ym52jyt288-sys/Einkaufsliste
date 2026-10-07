@@ -457,7 +457,7 @@
 'use strict';
 
 // Versionsnummer, unten in den Einstellungen sichtbar. Bei jeder Änderung erhöhen – zusammen mit VERSION in sw.js.
-const APP_VERSION = 30;
+const APP_VERSION = 31;
 
 /* ============================================================
    Hilfsfunktionen
@@ -571,6 +571,7 @@ function standardEinstellungen() {
     sprache: 'auto',                                        // auto (Gerätesprache) | de | en | fr | es
     abteilungInListe: true,                                 // Abteilungsname neben dem Artikel in der Listenansicht
     thema: 'system',                                        // system | light | dark
+    abgehakt: 'unten',                                      // unten (ans Ende der Abteilung) | bleiben (durchgestrichen an seinem Platz)
     farben: { an: true, schema: 'markt', stil: 'streifen' }, // stil: streifen | flaeche
     chips: { an: true, anzahl: 12, angeheftet: [], ausgeblendet: [], modus: 'antippen', eingeklappt: false, aufListe: 'behalten' }, // modus: antippen | immer
     // aufListe: angehefteter Artikel, der schon auf der Liste steht – 'behalten' (Platz bleibt, markiert) | 'ausblenden' (häufiger rückt nach)
@@ -1219,6 +1220,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { 
 const aktivesProfil = () => S.profile.find(p => p.id === S.aktivesProfil) || S.profile[0];
 
 function sortiert(items) {
+  if (S.einstellungen.abgehakt === 'bleiben') return items;
   const offen = items.filter(i => !i.erledigt);
   const erledigt = items.filter(i => i.erledigt).sort((a, b) => (a.erledigtUm || 0) - (b.erledigtUm || 0));
   return [...offen, ...erledigt];
@@ -1842,7 +1844,13 @@ function oeffneEinstellungen(start = 'haupt') {
           <span class="titel">${esc(t(f.name))}</span><span class="text-muted">${esc(t(f.text))}</span>
           <span class="muster">${legende(f).map(l => `<span><i style="--c:${FARBTOENE[l.ton][istDunkel() ? 1 : 0]}"></i>${esc(l.name)}</span>`).join('')}</span>
         </button>`).join('')}</div>
-      </div>`; },
+      </div>
+      <div class="abschnitt">${t`Abgehakte Artikel`}</div>
+      <div class="segment klein" id="eAbgehakt">${[['unten', t`Nach unten`], ['bleiben', t`An ihrem Platz`]].map(([id, n]) =>
+        `<button type="button" data-abgehakt="${id}" class="${(e.abgehakt || 'unten') === id ? 'an' : ''}">${n}</button>`).join('')}</div>
+      <p class="text-muted" style="margin:6px 0 0">${(e.abgehakt || 'unten') === 'unten'
+        ? t`Durchgestrichen ans Ende der Abteilung, offene Artikel rücken nach oben.`
+        : t`Durchgestrichen an derselben Stelle, nichts verrutscht.`}</p>`; },
     schnell: () => { const c = S.einstellungen.chips; return `
       <label class="schalter"><div>${t`Schnellauswahl zeigen`}<small>${t`Nur in der Listenansicht, wenn das Eingabefeld leer ist`}</small></div><input type="checkbox" id="eChips"${c.an ? ' checked' : ''}></label>
       <div id="eChipWahl"${c.an ? '' : ' hidden'}>
@@ -1991,6 +1999,8 @@ function oeffneEinstellungen(start = 'haupt') {
     if (schema) { e1.farben.schema = schema.dataset.schema; sichereEinstellungen(); wendeDarstellungAn(); zeichne(); return; }
     const stil = e.target.closest('[data-stil]');
     if (stil) { e1.farben.stil = stil.dataset.stil; sichereEinstellungen(); wendeDarstellungAn(); zeichne(); return; }
+    const abgehakt = e.target.closest('[data-abgehakt]');
+    if (abgehakt) { e1.abgehakt = abgehakt.dataset.abgehakt; sichereEinstellungen(); zeichne(); return; }
     const chipModus = e.target.closest('[data-chip-modus]');
     if (chipModus) { e1.chips.modus = chipModus.dataset.chipModus; e1.chips.eingeklappt = false; sichereEinstellungen(); zeichne(); return; }
     const aufListe = e.target.closest('[data-auf-liste]');
@@ -4181,6 +4191,13 @@ async function selbsttest() {
   pruefe('Häufige ohne Artikel auf der Liste', haeufige().filter(c => !c.gepinnt).some(c => ['Butter', 'Brot'].includes(c.name)), false);
   S.liste = [];
   S.einstellungen = standardEinstellungen();
+
+  // Abgehakte Artikel: nach unten rutschen oder an ihrem Platz bleiben
+  { const a = [{ name: 'A', erledigt: true, erledigtUm: 1 }, { name: 'B', erledigt: false }, { name: 'C', erledigt: false }];
+    pruefe('Abgehakt rutscht nach unten', sortiert(a).map(i => i.name), ['B', 'C', 'A']);
+    S.einstellungen.abgehakt = 'bleiben';
+    pruefe('Abgehakt bleibt an seinem Platz', sortiert(a).map(i => i.name), ['A', 'B', 'C']);
+    S.einstellungen = standardEinstellungen(); }
 
   // Farben: jede Abteilung außer Sonstiges hat in jedem Schema einen Ton
   for (const f of FARBSCHEMATA) pruefe(`Farbschema ${f.name} vollständig`, ABT_IDS.filter(a => a !== 'sonstiges' && !tonFuer(f, a)), []);
