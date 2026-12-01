@@ -82,6 +82,8 @@
     'Dunkel': 'Oscuro',
     'Abteilungen farbig markieren': 'Marcar secciones con colores',
     'Farbe je Bereich im Laden, die Beschriftung bleibt': 'Un color por zona de la tienda, los nombres se mantienen',
+    'Letzte Menge und Einheit übernehmen': 'Reutilizar la última cantidad y unidad',
+    'Gilt für Artikel ohne Mengenangabe. Ist die Option aus, wird 1 Stück hinzugefügt.': 'Si desactivas esta opción, se añadirá una unidad cuando no indiques la cantidad.',
     'Abteilung in der Listenansicht zeigen': 'Mostrar la sección en la lista',
     'Name der Abteilung rechts neben dem Artikel': 'Nombre de la sección a la derecha del artículo',
     'Streifen': 'Franjas',

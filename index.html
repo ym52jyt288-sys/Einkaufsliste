@@ -457,7 +457,7 @@
 'use strict';
 
 // Versionsnummer, unten in den Einstellungen sichtbar. Bei jeder Änderung erhöhen – zusammen mit VERSION in sw.js.
-const APP_VERSION = 31;
+const APP_VERSION = 32;
 
 /* ============================================================
    Hilfsfunktionen
@@ -569,6 +569,7 @@ function standardEinstellungen() {
   return {
     ansicht: 'liste', standort: false,
     sprache: 'auto',                                        // auto (Gerätesprache) | de | en | fr | es
+    mengeUebernehmen: true,
     abteilungInListe: true,                                 // Abteilungsname neben dem Artikel in der Listenansicht
     thema: 'system',                                        // system | light | dark
     abgehakt: 'unten',                                      // unten (ans Ende der Abteilung) | bleiben (durchgestrichen an seinem Platz)
@@ -906,7 +907,7 @@ function merkeVerlauf(item, mengeMerken = true) {
 }
 
 // Fügt einen Artikel hinzu oder erhöht die Menge, wenn er schon offen auf der Liste steht.
-// menge = null heißt: nichts angegeben → zuletzt verwendete Menge mit Einheit (bei g/kg/ml/l), sonst 1 Stück.
+// menge = null heißt: nichts angegeben → je nach Einstellung letzte Menge mit Einheit oder 1 Stück.
 function hinzufuegen(rohName, menge = null, extra = {}) {
   const name = gross(korrigiere(rohName.trim()));
   if (!name) return null;
@@ -914,7 +915,7 @@ function hinzufuegen(rohName, menge = null, extra = {}) {
   const v = S.verlauf[key];
   let einheit = extra.einheit || 'stk';
   if (menge == null) {
-    if (v && v.einheit) { einheit = v.einheit; menge = v.menge || EINHEIT_START[einheit]; }
+    if (S.einstellungen.mengeUebernehmen && v && v.einheit) { einheit = v.einheit; menge = v.menge || EINHEIT_START[einheit]; }
     else menge = 1;
   }
   let item = S.liste.find(i => kompakt(i.name) === key && (!i.erledigt || i.stamm));
@@ -989,9 +990,10 @@ function einkaufAbschliessen() {
     if (item.stamm) {
       if (item.erledigt || item.pausiert) {
         item.erledigt = false; item.pausiert = false; item.erledigtUm = null; delete item.rezept;
+        if (!S.einstellungen.mengeUebernehmen) item.einheit = 'stk';
         item.menge = EINHEIT_START[item.einheit || 'stk'];
         const v = S.verlauf[kompakt(item.name)];
-        if (v && v.einheit === item.einheit && v.menge) item.menge = v.menge;
+        if (S.einstellungen.mengeUebernehmen && v && v.einheit === item.einheit && v.menge) item.menge = v.menge;
       }
       neu.push(item);
     } else if (!item.erledigt) {
@@ -1796,6 +1798,7 @@ function oeffneEinstellungen(start = 'haupt') {
         ${zeile('rezepte', t`Rezepte`, S.rezepte.length || t`Keine`)}
         ${zeile('karten', t`Kundenkarten`, S.karten.length || t`Keine`)}
       </ul>
+      <label class="schalter"><div>${t`Letzte Menge und Einheit übernehmen`}<small>${t`Gilt für Artikel ohne Mengenangabe. Ist die Option aus, wird 1 Stück hinzugefügt.`}</small></div><input type="checkbox" id="eMengeUebernehmen"${e.mengeUebernehmen ? ' checked' : ''}></label>
       <div class="abschnitt">${t`Anzeige`}</div>
       <ul class="liste-einst">
         ${zeile('darstellung', t`Darstellung`, themaName(e.thema))}
@@ -2073,6 +2076,7 @@ function oeffneEinstellungen(start = 'haupt') {
   });
   b.addEventListener('change', e => {
     if (e.target.id === 'eFarben') { S.einstellungen.farben.an = e.target.checked; sichereEinstellungen(); wendeDarstellungAn(); zeichne(); }
+    if (e.target.id === 'eMengeUebernehmen') { S.einstellungen.mengeUebernehmen = e.target.checked; sichereEinstellungen(); }
     if (e.target.id === 'eAbtListe') { S.einstellungen.abteilungInListe = e.target.checked; sichereEinstellungen(); }
     if (e.target.id === 'eChips') { S.einstellungen.chips.an = e.target.checked; sichereEinstellungen(); zeichne(); }
     if (e.target.id === 'eStandort') { S.einstellungen.standort = e.target.checked; sichereEinstellungen(); if (e.target.checked) waehleLadenPerStandort(true); }
@@ -4161,6 +4165,15 @@ async function selbsttest() {
   pruefe('Verlauf merkt Menge mit Einheit', [hack2.menge, hack2.einheit], [750, 'g']);
   hinzufuegen('Hackfleisch', 2);
   pruefe('Andere Einheit ersetzt', [hack2.menge, hack2.einheit], [2, 'stk']);
+  S.liste = [];
+
+  S.einstellungen.mengeUebernehmen = false;
+  const tomaten = hinzufuegen('Tomaten', 200, { einheit: 'g' });
+  pruefe('Ohne Übernahme gilt die eingegebene Menge', [tomaten.menge, tomaten.einheit], [200, 'g']);
+  S.liste = [];
+  const ohneMenge = hinzufuegen('Tomaten');
+  pruefe('Ohne Übernahme startet der Artikel mit einem Stück', [ohneMenge.menge, ohneMenge.einheit], [1, 'stk']);
+  S.einstellungen.mengeUebernehmen = true;
   S.liste = [];
 
   // Schnellauswahl: angeheftet zuerst, ausgeblendet nie

@@ -81,6 +81,8 @@
     'Dunkel': 'Sombre',
     'Abteilungen farbig markieren': 'Colorer les rayons',
     'Farbe je Bereich im Laden, die Beschriftung bleibt': 'Une couleur par zone du magasin, les noms restent',
+    'Letzte Menge und Einheit übernehmen': 'Reprendre la dernière quantité et son unité',
+    'Gilt für Artikel ohne Mengenangabe. Ist die Option aus, wird 1 Stück hinzugefügt.': 'Si aucune quantité n’est indiquée et que cette option est désactivée, une pièce est ajoutée.',
     'Abteilung in der Listenansicht zeigen': 'Afficher le rayon dans la liste',
     'Name der Abteilung rechts neben dem Artikel': 'Nom du rayon à droite de l’article',
     'Streifen': 'Bandes',

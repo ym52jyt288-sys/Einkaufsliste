@@ -81,6 +81,8 @@
     'Dunkel': 'Dark',
     'Abteilungen farbig markieren': 'Colour-code sections',
     'Farbe je Bereich im Laden, die Beschriftung bleibt': 'One colour per store area, labels stay',
+    'Letzte Menge und Einheit übernehmen': 'Reuse the last quantity and unit',
+    'Gilt für Artikel ohne Mengenangabe. Ist die Option aus, wird 1 Stück hinzugefügt.': 'Applies when no quantity is entered. Turn this off to add one item.',
     'Abteilung in der Listenansicht zeigen': 'Show section in list view',
     'Name der Abteilung rechts neben dem Artikel': 'Section name to the right of the item',
     'Streifen': 'Stripes',
