@@ -403,6 +403,65 @@
   .testbericht { padding: 20px 16px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
   .testbericht .ok { color: var(--accent); }
   .testbericht .fehler { color: var(--danger); font-weight: 700; }
+
+  /* Tannenwald, Weihnachten 2026 */
+  :root[data-tannenwald] {
+    --accent: #155444; --accent-weich: #e1f1e9; --muted: #656b73;
+    --nacht: #103f35; --gruen: #1e5c4c; --papier: #fff;
+  }
+  :root[data-tannenwald="dunkel"] {
+    --accent: #90d7b6; --accent-weich: #19322e; --muted: #a3acb6;
+    --nacht: #092d27; --gruen: #103f37; --papier: #19322e;
+  }
+  [data-tannenwald] header {
+    background: url("sterne.svg") left env(safe-area-inset-top) / 176px 60px no-repeat,
+      linear-gradient(130deg,var(--nacht),var(--gruen)) top / 100% calc(118px + env(safe-area-inset-top)) no-repeat var(--bg);
+  }
+  [data-tannenwald] .kopfzeile { gap: 5px; }
+  [data-tannenwald] .kopfzeile .segment { background: #0a332c; margin-right: 5px; }
+  [data-tannenwald] .kopfzeile .segment button { color: #d3e6de; }
+  [data-tannenwald] .kopfzeile .segment button.an { background: #fbf5e6; color: #164d3f; }
+  [data-tannenwald] .kopfzeile .icon-btn, [data-tannenwald] .geteilt-kopf { color: #fff; }
+  [data-tannenwald] .kopfzeile .icon-btn:active { background: #ffffff26; }
+  [data-tannenwald] .geteilt-kopf small { color: #d3e6de; }
+  [data-tannenwald] .geteilt-kopf .zurueck { color: #fbf5e6; }
+  [data-tannenwald] .eingabe { background: var(--papier); }
+  [data-tannenwald] .eingabe:focus-within { outline: 2px solid #efc675; outline-offset: 1px; }
+  [data-tannenwald] .vorschlaege, [data-tannenwald] .chips { margin-top: 20px; }
+  [data-tannenwald] .chips-griff.zu { margin-top: 10px; }
+  [data-tannenwald] .erledigt .check svg { stroke: var(--accent-text); }
+  [data-tannenwald] .item .name { display: inline-block; max-width: 100%; vertical-align: top; }
+  [data-tannenwald] .item .rechts { max-width: 45%; text-align: right; overflow-wrap: anywhere; }
+  @media (max-width: 380px) {
+    [data-tannenwald] .item { gap: 7px; }
+    [data-tannenwald] .item .rechts { max-width: 40%; }
+  }
+  @media (max-width: 337px) {
+    [data-tannenwald] .kopfzeile { gap: 1px; }
+    [data-tannenwald] main { padding-inline: 12px; }
+    [data-tannenwald] .farbig .item { padding-left: 9px; }
+    [data-tannenwald] .item .rechts { max-width: 35%; font-size: 12px; }
+    [data-tannenwald] .item .txt { font-size: 16px; }
+    [data-tannenwald] #btnAbschluss { font-size: 15px; }
+  }
+  [data-tannenwald] .seiten-titel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  [data-tannenwald] .seiten-titel::after, [data-tannenwald] .leer::before {
+    content: ""; pointer-events: none; width: 76px; height: 54px;
+    background: var(--nacht) url("tannenwald.svg") center bottom / 90% auto no-repeat;
+    border-radius: 50% 50% 10px 10px; box-shadow: inset 0 -3px var(--nacht);
+  }
+  [data-tannenwald] .leer::before { display: block; width: 122px; height: 94px; margin: 0 auto 18px; }
+  @media (min-width: 320px) {
+    [data-tannenwald] body:not(.geteilt-modus) .kopfzeile::after {
+      content: ""; pointer-events: none; flex: 0 0 clamp(42px, 16vw, 75px); height: 48px; margin: 1px 0 -5px 3px;
+      background: url("tannenwald.svg") center / contain no-repeat;
+    }
+  }
+  @media (min-width: 390px) {
+    [data-tannenwald="hell"]:lang(de) body:not(.geteilt-modus) #btnKarte[hidden] + #btnAbschluss {
+      background: var(--accent) url("sterne.svg") right -77px center / 124px auto no-repeat;
+    }
+  }
 </style>
 </head>
 <body>
@@ -457,7 +516,7 @@
 'use strict';
 
 // Versionsnummer, unten in den Einstellungen sichtbar. Bei jeder Änderung erhöhen – zusammen mit VERSION in sw.js.
-const APP_VERSION = 32;
+const APP_VERSION = 33;
 
 /* ============================================================
    Hilfsfunktionen
@@ -1196,12 +1255,29 @@ function legende(schema) {
 const aktuellesSchema = () => FARBSCHEMATA.find(f => f.id === S.einstellungen.farben.schema) || FARBSCHEMATA[0];
 const zf = abt => `--zf:var(--z-${abt}, var(--z-sonstiges))`;   // eigene Abteilungen: neutral wie Sonstiges
 
+// Einmalig vom 19. bis einschließlich 26. Dezember, auch offline und bei offener App.
+const WALD_START = Date.parse('2026-12-19T00:00:00+01:00');
+const WALD_ENDE = Date.parse('2026-12-27T00:00:00+01:00');
+const tannenwaldAktiv = jetzt => jetzt >= WALD_START && jetzt < WALD_ENDE;
+let waldTimer;
+function aktualisiereTannenwald() {
+  clearTimeout(waldTimer);
+  const jetzt = Date.now();
+  const root = document.documentElement;
+  if (tannenwaldAktiv(jetzt)) {
+    root.dataset.tannenwald = istDunkel() ? 'dunkel' : 'hell';
+    waldTimer = setTimeout(aktualisiereTannenwald, WALD_ENDE - jetzt);
+  } else {
+    delete root.dataset.tannenwald;
+  }
+}
+
 function wendeDarstellungAn() {
   const e = S.einstellungen;
   const root = document.documentElement;
   if (e.thema === 'light' || e.thema === 'dark') root.dataset.theme = e.thema; else delete root.dataset.theme;
-  const dunkel = e.thema === 'dark' || (e.thema !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-  $('#themeFarbe').content = dunkel ? '#111214' : '#ffffff';
+  aktualisiereTannenwald();
+  $('#themeFarbe').content = istDunkel() ? '#111214' : '#ffffff';
 
   const schema = aktuellesSchema();
   const vars = i => ABT_IDS.map(a => { const t = tonFuer(schema, a); return `--z-${a}:${t ? FARBTOENE[t][i] : NEUTRAL[i]};`; }).join('');
@@ -4090,6 +4166,9 @@ async function selbsttest() {
   const ergebnisse = [];
   const pruefe = (titel, ist, soll) => ergebnisse.push({ titel, ok: JSON.stringify(ist) === JSON.stringify(soll), ist, soll });
 
+  pruefe('Tannenwald nur in der Weihnachtswoche 2026',
+    [WALD_START - 1, WALD_START, WALD_ENDE - 1, WALD_ENDE].map(tannenwaldAktiv), [false, true, true, false]);
+
   // Für den Test ohne gespeicherte Daten klassifizieren
   S.verlauf = {}; S.korrekturen = {}; S.liste = []; S.eans = {};
   S.einstellungen = standardEinstellungen();
@@ -4707,6 +4786,8 @@ if (new URLSearchParams(location.search).has('test')) {
   ladeAlles();
   ladeSync();
   wendeDarstellungAn();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) aktualisiereTannenwald(); });
+  addEventListener('pageshow', aktualisiereTannenwald);
   render();
   linkAusAdresse();
   starteSyncZeitgeber();
