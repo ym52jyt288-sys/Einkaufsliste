@@ -4,6 +4,12 @@
 
 (window.SPRACHPAKETE = window.SPRACHPAKETE || {}).fr = {
   texte: {
+    'Name der Abteilung unter dem Artikel': 'Rayon sous l’article',
+    'Noch keine. Stift antippen und „Wird immer benötigt“ einschalten.': 'Touchez le crayon pour activer « Toujours nécessaire ».',
+    'Unter „Erledigt“ gesammelt und aufklappbar.': 'Regroupés dans la section dépliable « Terminé ».',
+    'Erledigt ({0})': 'Terminé ({0})',
+    '{0} bearbeiten': 'Modifier {0}',
+    'Alle Vorschläge anzeigen': 'Afficher toutes les suggestions',
     'Einkaufsliste': 'Liste de courses',
     'Speichern fehlgeschlagen': 'Échec de l’enregistrement',
     'Supermarkt': 'Supermarché',

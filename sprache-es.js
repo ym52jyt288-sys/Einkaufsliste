@@ -5,6 +5,12 @@
 
 (window.SPRACHPAKETE = window.SPRACHPAKETE || {}).es = {
   texte: {
+    'Name der Abteilung unter dem Artikel': 'Sección debajo del artículo',
+    'Noch keine. Stift antippen und „Wird immer benötigt“ einschalten.': 'Toca el lápiz y activa «Siempre necesario».',
+    'Unter „Erledigt“ gesammelt und aufklappbar.': 'Agrupados en la sección desplegable «Completado».',
+    'Erledigt ({0})': 'Completado ({0})',
+    '{0} bearbeiten': 'Editar {0}',
+    'Alle Vorschläge anzeigen': 'Mostrar todas las sugerencias',
     'Einkaufsliste': 'Lista de la compra',
     'Speichern fehlgeschlagen': 'No se pudo guardar',
     'Supermarkt': 'Supermercado',

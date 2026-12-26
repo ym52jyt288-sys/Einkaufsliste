@@ -4,6 +4,12 @@
 
 (window.SPRACHPAKETE = window.SPRACHPAKETE || {}).en = {
   texte: {
+    'Name der Abteilung unter dem Artikel': 'Department below the item',
+    'Noch keine. Stift antippen und „Wird immer benötigt“ einschalten.': 'None yet. Tap the pencil and turn on “Always needed”.',
+    'Unter „Erledigt“ gesammelt und aufklappbar.': 'Grouped in the expandable Done section.',
+    'Erledigt ({0})': 'Done ({0})',
+    '{0} bearbeiten': 'Edit {0}',
+    'Alle Vorschläge anzeigen': 'Show all suggestions',
     'Einkaufsliste': 'Shopping list',
     'Speichern fehlgeschlagen': 'Saving failed',
     'Supermarkt': 'Supermarket',

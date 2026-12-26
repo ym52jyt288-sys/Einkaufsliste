@@ -484,14 +484,88 @@
     height: auto; aspect-ratio: 1; border-radius: 50%; background-size: 80%; background-position: center;
   }
 </style>
+<style id="komfortStil" media="not all">
+  /* 04 · Komfort */
+  :root { --sekundaer:color-mix(in srgb,var(--muted) 69%,var(--fg)); }
+  header { padding-bottom: 9px; }
+  .kopfzeile { gap:4px; margin-bottom:8px; }
+  .kopfzeile .segment { margin-right:8px; border-radius:12px; }
+  .kopfzeile .segment button { height:40px; font-weight:550; border-radius:10px; color:var(--sekundaer); }
+  .kopfzeile .segment .an { color:var(--accent); }
+  #formEingabe { gap:0; }
+  .eingabe input::placeholder, .eingabe .icon-btn { color:var(--sekundaer); opacity:1; }
+  .eingabe:focus-within { outline:2px solid var(--accent); outline-offset:1px; }
+  #hinzu { background:var(--accent); color:var(--accent-text); }
+  #formEingabe:has(input:not(:placeholder-shown)) :is(#btnScan,#btnRezept),
+  #formEingabe:has(input:placeholder-shown) #hinzu { display:none; }
+  .vorschlaege { max-height:34dvh; overflow:auto; }
+  .chip { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chip.gepinnt:not(.auf-liste) { background:var(--accent-weich); border-color:transparent; color:var(--accent); font-weight:550; }
+  .chip:active, .chip.gepinnt:active { background:var(--accent); color:var(--accent-text); }
+  .mehr-chips { background:var(--bg2); border-color:transparent; font-weight:600; color:var(--accent); }
+  .chips-griff.auf { min-height:28px; margin:0; }
+  .chips-griff.auf::before { background:color-mix(in srgb,var(--muted) 50%,var(--bg)); }
+  .chips-griff.zu { color:var(--accent); min-height:36px; margin:0; }
+  .chips-alle .chip { height:auto; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+  #fortschritt { height:5px; background:var(--bg2); overflow:hidden; border-radius:6px; }
+  #chipsGriff[hidden] + #fortschritt { margin-top:10px; }
+  #fortschritt > div { background:var(--accent); height:100%; border-radius:inherit; }
+  @media (prefers-reduced-motion:no-preference) { #fortschritt > div { transition:width .18s ease-out; } }
+  .item { min-height:57px; gap:5px; cursor:pointer; }
+  .item:active { background:var(--accent-weich); }
+  .item .txt { padding:5px 0; font-size:18px; font-weight:550; overflow-wrap:anywhere; line-height:1.24; }
+  .item .name { max-width:100%; }
+  .item .sub { font-size:13px; font-weight:400; color:var(--sekundaer); }
+  .item .rechts { gap:2px; color:var(--sekundaer); max-width:44%; flex-wrap:wrap; justify-content:flex-end; }
+  .item .ergaenzung { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+  .item .ergaenzung:empty { display:none; }
+  .ergaenzung .ico { color:var(--sekundaer); }
+  .zuordnen { padding:0 3px; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
+  .check { margin-left:0; }
+  .check span { width:27px; height:27px; }
+  .erledigt .check svg { stroke:var(--accent-text); }
+  .farbig .item { padding-left:6px; }
+  .farbig .item::before { width:3px; top:10px; bottom:10px; }
+  .stift { width:44px; align-self:stretch; min-height:48px; display:grid; place-items:center; flex:none; border-radius:10px; }
+  .stift:active { color:var(--accent); background:var(--bg2); }
+  .stift svg { width:19px; height:19px; }
+  .gruppe h2 { font-size:15px; color:var(--accent); font-weight:600; letter-spacing:0; text-transform:none; align-items:baseline; gap:8px; }
+  .gruppe h2 span:last-child { color:var(--sekundaer); font-size:14px; font-variant-numeric:tabular-nums; }
+  .farbig .gruppe h2 > span:first-child::before { display:none; }
+  details.erledigte summary,details.versteckt summary { display:flex; align-items:center; cursor:pointer; gap:9px; min-height:50px; font-weight:550; font-size:15px; color:var(--sekundaer); }
+  details.erledigte summary::-webkit-details-marker { display:none; }
+  details.erledigte summary::before,details.versteckt summary::before { content:''; width:7px; height:7px; border:solid currentColor; border-width:0 1.8px 1.8px 0; margin:0 4px; transform:rotate(-45deg); }
+  details[open].erledigte summary::before,details[open].versteckt summary::before { transform:rotate(45deg); }
+  details.versteckt { margin-top:5px; border-bottom:1px solid var(--line); }
+  .knopf.gefahr.liste-leeren { display:block; width:auto; padding-inline:12px; margin:12px auto; font-size:14px; font-weight:400; border:0; color:var(--sekundaer); }
+  .knopf.liste-leeren:hover { color:var(--danger); }
+  #btnAbschluss { height:auto; min-height:50px; font-size:16px; padding:6px; }
+  #toastText { overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .toast { padding-block:4px; }
+  .toast button { flex:none; min-height:44px; }
+  .toast:not(.zeigen) { visibility:hidden; }
+  button:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  @media(max-width:360px) {
+    header,main { padding-inline:10px; }
+    .item { gap:2px; }
+    .item .txt { font-size:17px; }
+    #btnAbschluss,.eingabe input { font-size:16px; }
+  }
+  @media(min-width:640px) {
+    html { background:var(--bg2); }
+    body { max-width:520px; margin:auto; min-height:100dvh; box-shadow:0 0 0 1px var(--line); }
+    .abschluss { max-width:520px; margin:auto; }
+    .toast { max-width:488px; margin:auto; }
+  }
+</style>
 </head>
 <body>
 
 <header>
   <div class="kopfzeile">
     <div class="segment" role="tablist">
-      <button type="button" data-ansicht="liste">Liste</button>
-      <button type="button" data-ansicht="laden">Laden</button>
+      <button type="button" role="tab" data-ansicht="liste">Liste</button>
+      <button type="button" role="tab" data-ansicht="laden">Laden</button>
     </div>
     <div class="geteilt-kopf"><div><strong>Geteilte Liste</strong><small id="geteiltInfo"></small></div>
       <button type="button" class="zurueck" id="btnGeteiltSchliessen">Schließen</button></div>
@@ -511,10 +585,12 @@
     <button type="button" class="icon-btn" id="btnRezept" aria-label="Rezept übernehmen">
       <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>
     </button>
+    <button class="icon-btn" id="hinzu" hidden type="submit" aria-label="Artikel hinzufügen"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
   </form>
   <ul class="vorschlaege" id="vorschlaege" hidden></ul>
   <div class="chips" id="chips" hidden></div>
-  <button type="button" class="chips-griff" id="chipsGriff" hidden></button>
+  <button type="button" class="chips-griff" id="chipsGriff" aria-controls="chips" hidden></button>
+  <div id="fortschritt" role="progressbar" aria-label="Einkaufsliste" hidden><div></div></div>
 </header>
 
 <main id="main"></main>
@@ -537,7 +613,7 @@
 'use strict';
 
 // Versionsnummer, unten in den Einstellungen sichtbar. Bei jeder Änderung erhöhen – zusammen mit VERSION in sw.js.
-const APP_VERSION = 34;
+const APP_VERSION = 35;
 
 /* ============================================================
    Hilfsfunktionen
@@ -650,7 +726,7 @@ function standardEinstellungen() {
     ansicht: 'liste', standort: false,
     sprache: 'auto',                                        // auto (Gerätesprache) | de | en | fr | es
     mengeUebernehmen: true,
-    abteilungInListe: true,                                 // Abteilungsname neben dem Artikel in der Listenansicht
+    abteilungInListe: true,                                 // Abteilungsname in der Listenansicht
     thema: 'system',                                        // system | light | dark
     abgehakt: 'unten',                                      // unten (ans Ende der Abteilung) | bleiben (durchgestrichen an seinem Platz)
     farben: { an: true, schema: 'markt', stil: 'streifen' }, // stil: streifen | flaeche
@@ -1029,6 +1105,20 @@ function hinzufuegen(rohName, menge = null, extra = {}) {
   return item;
 }
 
+function abhakHinweis(item, geteilt = null) {
+  const zeit = item.erledigtUm;
+  if (!item.erledigt) {
+    $('#toast').classList.remove('zeigen');
+    return;
+  }
+  zeigeToast(t`${item.name} abgehakt`, t`Rückgängig`, () => {
+    if (S.geteilt !== geteilt) return;
+    const aktuell = (geteilt ? geteilt.artikel : S.liste).find(i => i.id === item.id);
+    if (!aktuell?.erledigt || aktuell.erledigtUm !== zeit) return;
+    if (geteilt) geteiltAbhaken(aktuell); else abhaken(aktuell.id);
+  }, 3000);
+}
+
 function abhaken(id) {
   const item = S.liste.find(i => i.id === id);
   if (!item) return;
@@ -1036,6 +1126,7 @@ function abhaken(id) {
   item.erledigtUm = item.erledigt ? Date.now() : null;
   sichereListe();
   render();
+  if (komfort) abhakHinweis(item);
 }
 
 function entfernen(id) {
@@ -1282,9 +1373,25 @@ const feste = [
   { name: 'nacht', start: Date.parse('2026-12-31T00:00:00+01:00'), ende: Date.parse('2027-01-01T00:00:00+01:00') }
 ];
 const festAm = jetzt => feste.find(f => f.start <= jetzt && jetzt < f.ende)?.name;
-let festTimer;
-function aktualisiereFest() {
-  clearTimeout(festTimer);
+const KOMFORT_START = Date.parse('2027-01-02T00:00:00+01:00');
+const komfortAb = jetzt => jetzt >= KOMFORT_START;
+let komfort = false;
+function setzeKomfort(aktiv) {
+  komfort = aktiv;
+  $('#komfortStil').media = aktiv ? 'all' : 'not all';
+  $('#hinzu').hidden = !aktiv;
+  const c = S.einstellungen.chips;
+  // Einmalige Vorgaben. Beim nächsten Speichern der Einstellungen bleibt auch
+  // eine danach bewusst geänderte Auswahl erhalten. Keine Listen neu anlegen.
+  if (aktiv && !c.komfort) {
+    if (c.an) c.modus = 'immer';
+    c.aufListe = 'ausblenden';
+    c.komfort = true;
+  }
+}
+let designTimer;
+function aktualisiereDesign() {
+  clearTimeout(designTimer);
   const jetzt = Date.now();
   const fest = festAm(jetzt);
   const daten = document.documentElement.dataset;
@@ -1295,15 +1402,19 @@ function aktualisiereFest() {
     delete daten.fest;
     delete daten.modus;
   }
-  const wechsel = feste.flatMap(f => [f.start, f.ende]).find(t => t > jetzt);
-  if (wechsel) festTimer = setTimeout(aktualisiereFest, Math.min(wechsel - jetzt, 2147483647));
+  if (komfort !== komfortAb(jetzt)) {
+    setzeKomfort(komfortAb(jetzt));
+    if ($('#main').hasChildNodes()) render();
+  }
+  const wechsel = [...feste.flatMap(f => [f.start, f.ende]), KOMFORT_START].find(t => t > jetzt);
+  if (wechsel) designTimer = setTimeout(aktualisiereDesign, Math.min(wechsel - jetzt, 2147483647));
 }
 
 function wendeDarstellungAn() {
   const e = S.einstellungen;
   const root = document.documentElement;
   if (e.thema === 'light' || e.thema === 'dark') root.dataset.theme = e.thema; else delete root.dataset.theme;
-  aktualisiereFest();
+  aktualisiereDesign();
   $('#themeFarbe').content = istDunkel() ? '#111214' : '#ffffff';
 
   const schema = aktuellesSchema();
@@ -1336,55 +1447,90 @@ function zeileHTML(item, mitAbteilung) {
   const menge = m ? `<span class="menge">${esc(m)}</span>` : '';
   const sub = item.notiz ? `<span class="sub">${esc(item.notiz)}</span>` : '';
   const zuordnen = item.abteilung === 'sonstiges' && !item.erledigt && !S.geteilt ? `<button type="button" class="zuordnen" data-aktion="zuordnen">${t`zuordnen`}</button>` : '';
-  const abt = mitAbteilung && item.abteilung !== 'sonstiges' ? `<span class="punkt"></span><span>${esc(abtName(item.abteilung) || '')}</span>` : '';
+  if (!komfort) {
+    const abt = mitAbteilung && item.abteilung !== 'sonstiges' ? `<span class="punkt"></span><span>${esc(abtName(item.abteilung) || '')}</span>` : '';
+    return `<li class="zeile" data-id="${item.id}" style="${zf(item.abteilung)}">
+      <div class="wisch${item.stamm ? ' pause' : ''}">${item.stamm ? t`Diesmal nicht` : t`Löschen`}</div>
+      ${S.geteilt ? '' : `<div class="wisch anheften">${istAngeheftet(item.name) ? t`Lösen` : t`Anheften`}</div>`}
+      <div class="item${item.erledigt ? ' erledigt' : ''}">
+        <button type="button" class="check" data-aktion="abhaken" aria-label="${item.erledigt ? t`Zurückholen` : t`Abhaken`}"><span>${ICON_HAKEN}</span></button>
+        <div class="txt" data-aktion="details">${menge}<span class="name">${esc(item.name)}</span>${sub}</div>
+        <div class="rechts">${zuordnen}${abt}${!S.geteilt && istAngeheftet(item.name) ? ICON_PIN : ''}${item.stamm ? ICON_STAMM : ''}${item.rezept ? ICON_REZEPT : ''}</div>
+      </div>
+    </li>`;
+  }
+  const abt = mitAbteilung && item.abteilung !== 'sonstiges' ? `<span class="sub">${esc(abtName(item.abteilung) || '')}</span>` : '';
+  const stift = S.geteilt ? '' : `<button type="button" class="stift" data-aktion="details" aria-label="${esc(t`${item.name} bearbeiten`)}">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4"/></svg></button>`;
   return `<li class="zeile" data-id="${item.id}" style="${zf(item.abteilung)}">
     <div class="wisch${item.stamm ? ' pause' : ''}">${item.stamm ? t`Diesmal nicht` : t`Löschen`}</div>
     ${S.geteilt ? '' : `<div class="wisch anheften">${istAngeheftet(item.name) ? t`Lösen` : t`Anheften`}</div>`}
-    <div class="item${item.erledigt ? ' erledigt' : ''}">
-      <button type="button" class="check" data-aktion="abhaken" aria-label="${item.erledigt ? t`Zurückholen` : t`Abhaken`}"><span>${ICON_HAKEN}</span></button>
-      <div class="txt" data-aktion="details">${menge}<span class="name">${esc(item.name)}</span>${sub}</div>
-      <div class="rechts">${zuordnen}${abt}${!S.geteilt && istAngeheftet(item.name) ? ICON_PIN : ''}${item.stamm ? ICON_STAMM : ''}${item.rezept ? ICON_REZEPT : ''}</div>
+    <div data-aktion="abhaken" class="item${item.erledigt ? ' erledigt' : ''}">
+      <button type="button" class="check" data-aktion="abhaken" aria-label="${item.erledigt ? t`Zurückholen` : t`Abhaken`} – ${esc(item.name)}"><span>${ICON_HAKEN}</span></button>
+      <div class="txt">${menge}<span class="name">${esc(item.name)}</span>${sub}
+        <div class="ergaenzung">${abt}${!S.geteilt && istAngeheftet(item.name) ? ICON_PIN : ''}${item.stamm ? ICON_STAMM : ''}${item.rezept ? ICON_REZEPT : ''}</div>
+      </div>
+      <div class="rechts">${zuordnen}${stift}</div>
     </div>
   </li>`;
 }
 
-function gruppeHTML(abt, items) {
+function gruppeHTML(abt, items, gesamt = items) {
   if (!items.length) return '';
-  const erledigt = items.filter(i => i.erledigt).length;
-  return `<section class="gruppe" style="${zf(abt)}"><h2><span>${esc(abtName(abt) || abt)}</span><span>${erledigt ? `${erledigt}/${items.length}` : items.length}</span></h2>
+  const erledigt = gesamt.filter(i => i.erledigt).length;
+  return `<section class="gruppe" style="${zf(abt)}"><h2><span>${esc(abtName(abt) || abt)}</span><span>${erledigt ? `${erledigt}/${gesamt.length}` : gesamt.length}</span></h2>
     <ul class="artikel">${sortiert(items).map(i => zeileHTML(i, false)).join('')}</ul></section>`;
+}
+
+function fortschritt(artikel) {
+  const balken = $('#fortschritt');
+  balken.hidden = !komfort || !artikel.length;
+  if (balken.hidden) return;
+  const zahl = artikel.filter(i => i.erledigt).length;
+  const anteil = artikel.length ? 100 * zahl / artikel.length : 0;
+  balken.setAttribute('aria-valuenow', String(Math.round(anteil)));
+  balken.firstElementChild.style.width = anteil + '%';
 }
 
 function render() {
   document.body.classList.toggle('geteilt-modus', !!S.geteilt);
-  if (S.geteilt) return renderGeteilt();
+  if (S.geteilt) { fortschritt(S.geteilt.artikel); return renderGeteilt(); }
   const ansicht = S.einstellungen.ansicht;
-  $$('.segment button').forEach(b => b.classList.toggle('an', b.dataset.ansicht === ansicht));
+  $$('[data-ansicht]').forEach(b => {
+    b.classList.toggle('an', b.dataset.ansicht === ansicht);
+    b.setAttribute('aria-selected', String(b.dataset.ansicht === ansicht));
+  });
   const sichtbar = S.liste.filter(i => !i.pausiert);
   const pausiert = S.liste.filter(i => i.pausiert);
+  const erledigt = sichtbar.filter(i => i.erledigt);
+  const sammeln = komfort && S.einstellungen.abgehakt !== 'bleiben';
+  const rest = sammeln ? sichtbar.filter(i => !i.erledigt) : sichtbar;
+  const liste = items => `<ul class="artikel">${sortiert(items).map(i => zeileHTML(i, S.einstellungen.abteilungInListe)).join('')}</ul>`;
+  const p = aktivesProfil();
+  const imLaden = ansicht === 'laden';
+  fortschritt(imLaden ? sichtbar.filter(i => !p.ausgeblendet.includes(i.abteilung)) : sichtbar);
+  const klapptAuf = selector => komfort && $(selector)?.open ? ' open' : '';
   let html = '';
-
-  if (ansicht === 'laden') {
-    const p = aktivesProfil();
+  if (imLaden) {
     html += `<div class="ladenwahl">${t`Laden`} <select id="profilWahl" aria-label="${t`Laden wählen`}">${S.profile.map(x =>
       `<option value="${x.id}"${x.id === p.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>`;
   }
-
   if (!sichtbar.length) {
     html += `<div class="leer">${t`Die Liste ist leer.`}<br>${t`Oben eintragen, scannen oder ein Rezept übernehmen.`}</div>`;
-  } else if (ansicht === 'liste') {
-    html += `<ul class="artikel">${sortiert(sichtbar).map(i => zeileHTML(i, S.einstellungen.abteilungInListe)).join('')}</ul>`;
+  } else if (!imLaden) {
+    html += liste(rest);
   } else {
-    const p = aktivesProfil();
     const reihenfolge = laufweg(p);
-    const gruppen = abt => sichtbar.filter(i => i.abteilung === abt);
-    const gruppe = abt => gruppeHTML(abt, gruppen(abt));
+    const gruppe = abt => gruppeHTML(abt, rest.filter(i => i.abteilung === abt), sichtbar.filter(i => i.abteilung === abt));
     html += reihenfolge.filter(a => !p.ausgeblendet.includes(a)).map(gruppe).join('');
-    const versteckt = reihenfolge.filter(a => p.ausgeblendet.includes(a));
-    const anzahlVersteckt = versteckt.reduce((s, a) => s + gruppen(a).filter(i => !i.erledigt).length, 0);
-    if (versteckt.some(a => gruppen(a).length)) {
-      html += `<details class="versteckt"><summary>${t`Nicht in diesem Laden (${anzahlVersteckt})`}</summary>${versteckt.map(gruppe).join('')}</details>`;
+    const versteckt = rest.filter(i => p.ausgeblendet.includes(i.abteilung));
+    if (versteckt.length) {
+      const anzahl = versteckt.filter(i => !i.erledigt).length;
+      html += `<details class="versteckt"${klapptAuf('details.versteckt')}><summary>${t`Nicht in diesem Laden (${anzahl})`}</summary>${reihenfolge.filter(a => p.ausgeblendet.includes(a)).map(gruppe).join('')}</details>`;
     }
+  }
+  if (sammeln && erledigt.length) {
+    html += `<details class="erledigte"${klapptAuf('details.erledigte')}><summary>${t`Erledigt (${erledigt.length})`}</summary>${liste(erledigt)}</details>`;
   }
 
   if (pausiert.length) {
@@ -1435,6 +1581,55 @@ function chipsEinklappen(zu) {
   renderHilfe();
 }
 
+/* Gleiche Reihenfolge wie in den Einstellungen. Nach drei Zeilen öffnet
+   der letzte Platz die gesamte Schnellauswahl in einem eigenen Blatt. */
+function begrenzeChips() {
+  const box = $('#chips');
+  if (!komfort || box.hidden || !box.clientWidth) return;
+  $('.mehr-chips', box)?.remove();
+  const knoepfe = $$('[data-chip]', box);
+  if (!knoepfe.length) return;
+  for (const b of knoepfe) b.hidden = false;
+  const oben = knoepfe[0].offsetTop;
+  const zeilen = innerHeight < 460 ? 1 : innerHeight < 610 ? 2 : 3;
+  const grenze = oben + zeilen * (knoepfe[0].offsetHeight + parseFloat(getComputedStyle(box).rowGap)) - 1;
+  let frei = knoepfe.findIndex(b => b.offsetTop > grenze);
+  if (frei < 0) return;
+  for (let i = frei; i < knoepfe.length; ++i) knoepfe[i].hidden = true;
+  const mehr = document.createElement('button');
+  mehr.type = 'button';
+  mehr.className = 'chip mehr-chips';
+  mehr.setAttribute('aria-haspopup', 'dialog');
+  mehr.setAttribute('aria-label', t`Alle Vorschläge anzeigen`);
+  box.append(mehr);
+  mehr.textContent = '+' + (knoepfe.length - frei);
+  while (frei > 0 && mehr.offsetTop > grenze) {
+    knoepfe[--frei].hidden = true;
+    mehr.textContent = '+' + (knoepfe.length - frei);
+  }
+  mehr.onpointerdown = e => e.preventDefault();
+  mehr.onclick = () => {
+    if (box._gewischt) return;
+    const blatt = oeffneBlatt(`<div class="blatt-kopf"><h3>${t`Schnellauswahl`}</h3>
+      <button class="zurueck" data-schliessen>${t`Fertig`}</button></div><div class="chips chips-alle"></div>`);
+    const alle = $('.chips-alle', blatt);
+    for (const b of knoepfe) {
+      const kopie = b.cloneNode(true);
+      kopie.hidden = false;
+      alle.append(kopie);
+    }
+    chipsLangDruck(alle, () => schliesseBlatt(blatt));
+    alle.onclick = e => {
+      const b = e.target.closest('[data-chip]');
+      if (!b || b._langGedrueckt) return;
+      schliesseBlatt(blatt);
+      chipWaehlen(b);
+    };
+  };
+}
+window.addEventListener('resize', begrenzeChips);
+document.fonts?.ready.then(begrenzeChips);
+
 function renderHilfe() {
   const feld = $('#eingabe');
   const text = feld.value;
@@ -1455,15 +1650,17 @@ function renderHilfe() {
     chips.classList.toggle('wischbar', griff === 'auf');
     const g = $('#chipsGriff');
     g.hidden = !griff || (griff === 'auf' && !liste.length);
+    g.setAttribute('aria-expanded', String(!chips.hidden));
     g.className = `chips-griff ${griff || ''}`;
     g.innerHTML = griff === 'zu' ? t`Schnellauswahl` + ' <svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 9l6 6 6-6"/></svg>' : '';
     g.setAttribute('aria-label', griff === 'zu' ? t`Schnellauswahl zeigen` : t`Schnellauswahl ausblenden`);
     chips.innerHTML = liste.map(c => `<button type="button" class="chip${c.gepinnt ? ' gepinnt' : ''}${c.aufListe ? ' auf-liste' : ''}" data-chip="${esc(c.name)}"${c.aufListe ? ` aria-label="${esc(t`${c.name} steht schon auf der Liste`)}"` : ''}>${c.aufListe ? ICON_HAKEN : ''}${esc(c.name)}</button>`).join('');
+    begrenzeChips();
   }
 }
 
 let toastTimer;
-function zeigeToast(text, aktion, beiAktion) {
+function zeigeToast(text, aktion, beiAktion, dauer = aktion ? 5000 : 2500) {
   const t = $('#toast');
   $('#toastText').textContent = text;
   const b = $('#toastAktion');
@@ -1472,7 +1669,7 @@ function zeigeToast(text, aktion, beiAktion) {
   b.onclick = () => { t.classList.remove('zeigen'); if (beiAktion) beiAktion(); };
   t.classList.add('zeigen');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('zeigen'), aktion ? 5000 : 2500);
+  toastTimer = setTimeout(() => t.classList.remove('zeigen'), dauer);
 }
 
 function blitze(id) {
@@ -1495,6 +1692,7 @@ function eintragen(eintraege) {
   if (letztes) blitze(letztes.id);
 }
 
+$('#hinzu').addEventListener('pointerdown', e => e.preventDefault());
 $('#formEingabe').addEventListener('submit', e => {
   e.preventDefault();
   const feld = $('#eingabe');
@@ -1550,20 +1748,21 @@ $('#vorschlaege').addEventListener('click', e => {
   eintragen([{ ...p, name: v.name }]);
 });
 // Lange drücken: anheften oder ausblenden
-(function chipsLangDruck() {
+function chipsLangDruck(box, vorMenue) {
   let timer = null;
-  $('#chips').addEventListener('pointerdown', e => {
+  box.addEventListener('pointerdown', e => {
     const b = e.target.closest('[data-chip]');
     if (!b) return;
     b._langGedrueckt = false;
-    timer = setTimeout(() => { b._langGedrueckt = true; oeffneChipMenue(b.dataset.chip); }, 500);
+    timer = setTimeout(() => { b._langGedrueckt = true; vorMenue?.(); oeffneChipMenue(b.dataset.chip); }, 500);
   });
   let startY = 0;
-  $('#chips').addEventListener('pointerdown', e => { startY = e.clientY; });
-  $('#chips').addEventListener('pointermove', e => { if (Math.abs(e.clientY - startY) > 10) clearTimeout(timer); });
-  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('#chips').addEventListener(ev, () => clearTimeout(timer));
-  $('#chips').addEventListener('contextmenu', e => e.preventDefault());
-})();
+  box.addEventListener('pointerdown', e => { startY = e.clientY; });
+  box.addEventListener('pointermove', e => { if (Math.abs(e.clientY - startY) > 10) clearTimeout(timer); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) box.addEventListener(ev, () => clearTimeout(timer));
+  box.addEventListener('contextmenu', e => e.preventDefault());
+}
+chipsLangDruck($('#chips'));
 function oeffneChipMenue(name) {
   const gepinnt = S.einstellungen.chips.angeheftet.some(n => kompakt(n) === kompakt(name));
   const b = oeffneBlatt(`<div class="blatt-kopf"><h3>${esc(name)}</h3><button type="button" class="zurueck" data-schliessen>${t`Abbrechen`}</button></div>
@@ -1579,11 +1778,14 @@ function oeffneChipMenue(name) {
 $('#chips').addEventListener('click', e => {
   const b = e.target.closest('[data-chip]');
   if (!b || b._langGedrueckt || $('#chips')._gewischt) return;
+  chipWaehlen(b);
+});
+function chipWaehlen(b) {
   // Angehefteter Artikel, der schon auf der Liste steht: nur zeigen, nicht die Menge erhöhen
   const offen = b.classList.contains('auf-liste') && findeOffen(kompakt(b.dataset.chip));
   if (offen) { blitze(offen.id); return zeigeToast(t`${offen.name} steht schon auf der Liste`); }
   eintragen([{ name: b.dataset.chip }]);
-});
+}
 $('#chipsGriff').addEventListener('click', () => { if (!$('#chipsGriff')._gewischt) chipsEinklappen(!S.einstellungen.chips.eingeklappt); });
 
 /* Schnellauswahl im Modus „Immer“: nach oben wischen blendet aus, am Griff nach unten wischen holt sie zurück */
@@ -1651,7 +1853,7 @@ $('#main').addEventListener('click', e => {
   const main = $('#main');
   main.addEventListener('touchstart', e => {
     const item = e.target.closest('.item');
-    if (!item || e.touches.length > 1 || S.geteilt) return;
+    if (!item || e.target.closest('.stift,.zuordnen') || e.touches.length > 1 || S.geteilt) return;
     start = { x: e.touches[0].clientX, y: e.touches[0].clientY, item, dx: 0, aktiv: false };
   }, { passive: true });
   main.addEventListener('touchmove', e => {
@@ -1729,7 +1931,7 @@ let SORTIEREN = null;   // laufender Ziehvorgang, solange ruht das Wischen
   };
   main.addEventListener('touchstart', e => {
     const item = e.target.closest('.item');
-    if (z || !item || e.touches.length > 1 || S.geteilt || S.einstellungen.ansicht !== 'liste' || item.classList.contains('erledigt')) return;
+    if (z || !item || e.target.closest('.stift,.zuordnen') || e.touches.length > 1 || S.geteilt || S.einstellungen.ansicht !== 'liste' || item.classList.contains('erledigt')) return;
     const zeile = item.closest('.zeile');
     z = { zeile, x: e.touches[0].clientX, y: e.touches[0].clientY, aktiv: false };
     z.timer = setTimeout(() => {
@@ -1925,7 +2127,7 @@ function oeffneEinstellungen(start = 'haupt') {
       const stamm = Object.values(S.verlauf).filter(v => v.stamm).sort((x, y) => x.name.localeCompare(y.name, SPRACHE));
       return stamm.length ? `<ul class="liste-einst">${stamm.map(v => `<li><span class="fuellen" style="flex:1">${esc(v.name)}</span>
         <button type="button" class="zurueck" data-stamm-weg="${esc(kompakt(v.name))}" style="color:var(--danger)">${t`Entfernen`}</button></li>`).join('')}</ul>`
-        : `<p class="text-muted">${t`Noch keine. Artikel antippen und „Wird immer benötigt“ einschalten.`}</p>`;
+        : `<p class="text-muted">${(komfort ? t`Noch keine. Stift antippen und „Wird immer benötigt“ einschalten.` : t`Noch keine. Artikel antippen und „Wird immer benötigt“ einschalten.`)}</p>`;
     },
     rezepte: () => S.rezepte.length ? `<ul class="liste-einst">${S.rezepte.map(x => `<li><button type="button" class="fuellen zeile" data-rezept="${x.id}"><span>#${esc(x.name)}
         <span class="klein">· ${t`${x.zutaten.length} Zutaten`}</span></span>${ICON_PFEIL}</button></li>`).join('')}</ul>`
@@ -1941,7 +2143,7 @@ function oeffneEinstellungen(start = 'haupt') {
       <div class="segment klein" id="eThema">${['system', 'light', 'dark'].map(id =>
         `<button type="button" data-thema="${id}" class="${e.thema === id ? 'an' : ''}">${themaName(id)}</button>`).join('')}</div>
       <div class="abschnitt">${t`Abteilungen`}</div>
-      <label class="schalter"><div>${t`Abteilung in der Listenansicht zeigen`}<small>${t`Name der Abteilung rechts neben dem Artikel`}</small></div><input type="checkbox" id="eAbtListe"${e.abteilungInListe ? ' checked' : ''}></label>
+      <label class="schalter"><div>${t`Abteilung in der Listenansicht zeigen`}<small>${(komfort ? t`Name der Abteilung unter dem Artikel` : t`Name der Abteilung rechts neben dem Artikel`)}</small></div><input type="checkbox" id="eAbtListe"${e.abteilungInListe ? ' checked' : ''}></label>
       <label class="schalter"><div>${t`Abteilungen farbig markieren`}<small>${t`Farbe je Bereich im Laden, die Beschriftung bleibt`}</small></div><input type="checkbox" id="eFarben"${e.farben.an ? ' checked' : ''}></label>
       <div id="eFarbWahl"${e.farben.an ? '' : ' hidden'}>
         <div class="segment klein" id="eStil">${[['streifen', t`Streifen`], ['flaeche', t`Farbige Zeilen`]].map(([id, n]) =>
@@ -1955,7 +2157,7 @@ function oeffneEinstellungen(start = 'haupt') {
       <div class="segment klein" id="eAbgehakt">${[['unten', t`Nach unten`], ['bleiben', t`An ihrem Platz`]].map(([id, n]) =>
         `<button type="button" data-abgehakt="${id}" class="${(e.abgehakt || 'unten') === id ? 'an' : ''}">${n}</button>`).join('')}</div>
       <p class="text-muted" style="margin:6px 0 0">${(e.abgehakt || 'unten') === 'unten'
-        ? t`Durchgestrichen ans Ende der Abteilung, offene Artikel rücken nach oben.`
+        ? (komfort ? t`Unter „Erledigt“ gesammelt und aufklappbar.` : t`Durchgestrichen ans Ende der Abteilung, offene Artikel rücken nach oben.`)
         : t`Durchgestrichen an derselben Stelle, nichts verrutscht.`}</p>`; },
     schnell: () => { const c = S.einstellungen.chips; return `
       <label class="schalter"><div>${t`Schnellauswahl zeigen`}<small>${t`Nur in der Listenansicht, wenn das Eingabefeld leer ist`}</small></div><input type="checkbox" id="eChips"${c.an ? ' checked' : ''}></label>
@@ -3604,6 +3806,7 @@ function geteiltAbhaken(item) {
   item.erledigtUm = item.erledigt ? Date.now() : null;
   sichere('geteilt', S.geteilt);
   render();
+  if (komfort) abhakHinweis(item, S.geteilt);
 }
 
 function geteiltSchliessen() {
@@ -4201,6 +4404,10 @@ async function selbsttest() {
     ['2026-12-30T22:59:59Z','2026-12-30T23:00:00Z','2026-12-31T22:59:59Z','2026-12-31T23:00:00Z']
       .map(t => festAm(Date.parse(t))), [undefined, 'nacht', 'nacht', undefined]);
 
+  pruefe('Dauerhaft Komfort ab 2. Januar 2027, 00:00 MEZ',
+    ['2027-01-01T22:59:59.999Z','2027-01-01T23:00:00Z','2028-01-01T00:00:00Z']
+      .map(t => komfortAb(Date.parse(t))), [false,true,true]);
+
   // Für den Test ohne gespeicherte Daten klassifizieren
   S.verlauf = {}; S.korrekturen = {}; S.liste = []; S.eans = {};
   S.einstellungen = standardEinstellungen();
@@ -4551,6 +4758,44 @@ Die Nudeln in reichlich Salzwasser kochen und abgießen, danach alles vermengen 
   pruefe('Chips immer: nie in der Laden-Ansicht', chipsZustand(false), { zeigen: false, griff: null });
   S.einstellungen = standardEinstellungen(); S.liste = []; render();
 
+  // Komfort: die beiden Ansichten verwenden unterschiedliche Bezugsgrößen.
+  {
+    const vorher = { liste:S.liste, verlauf:S.verlauf, profile:S.profile, aktivesProfil:S.aktivesProfil, einstellungen:S.einstellungen };
+    Object.assign(S, { liste:[], verlauf:{}, profile:standardProfile(), aktivesProfil:'drogerie', einstellungen:standardEinstellungen() });
+    const chips = S.einstellungen.chips;
+    chips.angeheftet = ['Deo'];
+    hinzufuegen('Brot', 1, { abteilung:'brot' });
+    render();
+    pruefe('Vor Komfort: Text öffnet die Details', [$('.txt').dataset.aktion, !!$('.stift'), $('#fortschritt').hidden], ['details',false,true]);
+    setzeKomfort(true);
+    pruefe('Komfort: aktive Schnellauswahl', [chips.modus, chips.aufListe, chips.angeheftet], ['immer','ausblenden',['Deo']]);
+    render();
+    $('[data-chip="Deo"]').click();
+    pruefe('Komfort: ausgewählter Artikel verschwindet', [offene().length, !!$('[data-chip="Deo"]')], [2, false]);
+    S.einstellungen.ansicht = 'laden';
+    render();
+    pruefe('Komfort: anderer Laden mit Anzahl', $('.versteckt summary').textContent, 'Nicht in diesem Laden (1)');
+    const stand = () => $('#fortschritt').getAttribute('aria-valuenow');
+    $('#main > .gruppe .name').click();
+    pruefe('Komfort: Laden vollständig trotz offener Artikel', [stand(), offene().length], ['100', 1]);
+    pruefe('Komfort: Erledigtes eingeklappt', [$('.erledigte').open, $('.erledigte .name').textContent], [false, 'Deo']);
+    $('#toastAktion').click();
+    pruefe('Komfort: Rückgängig stellt die Zeile wieder her', [stand(), offene().length, !!$('.erledigte')], ['0', 2, false]);
+    $('#main > .gruppe .name').click();
+    S.einstellungen.ansicht = 'liste';
+    render();
+    pruefe('Komfort: Liste zählt alle Abteilungen', stand(), '50');
+    pruefe('Komfort: nach dem Abhaken wieder in der Schnellauswahl', !!$('[data-chip="Deo"]'), true);
+    einkaufAbschliessen();
+    pruefe('Komfort: Artikel des anderen Ladens bleibt', S.liste.map(i => i.name), ['Brot']);
+    chips.aufListe = 'behalten';
+    setzeKomfort(true);
+    pruefe('Komfort: bewusste Änderung bleibt erhalten', chips.aufListe, 'behalten');
+    setzeKomfort(false);
+    Object.assign(S, vorher);
+    render();
+  }
+
   // Synchronisierung: Zusammenführen pro Feld, Löschen, Grabsteine, Verschlüsselung
   {
     const kopie = x => JSON.parse(JSON.stringify(x));
@@ -4818,8 +5063,8 @@ if (new URLSearchParams(location.search).has('test')) {
   ladeAlles();
   ladeSync();
   wendeDarstellungAn();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) aktualisiereFest(); });
-  addEventListener('pageshow', aktualisiereFest);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) aktualisiereDesign(); });
+  addEventListener('pageshow', aktualisiereDesign);
   render();
   linkAusAdresse();
   starteSyncZeitgeber();
