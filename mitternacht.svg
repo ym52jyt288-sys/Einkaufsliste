@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 60"><g transform="translate(30 26)" stroke="#ffda91" stroke-linecap="round" stroke-width="1.7">
+  <path transform="rotate(0.0)" d="M0 -6.72V-20.16M0 -23.939999999999998v-.5"/>
+  <path transform="rotate(22.5)" d="M0 -6.72V-16.38"/>
+  <path transform="rotate(45.0)" d="M0 -6.72V-20.16M0 -23.939999999999998v-.5"/>
+  <path transform="rotate(67.5)" d="M0 -6.72V-16.38"/>
+  <path transform="rotate(90.0)" d="M0 -6.72V-20.16M0 -23.939999999999998v-.5"/>
+  <path transform="rotate(112.5)" d="M0 -6.72V-16.38"/>
+  <path transform="rotate(135.0)" d="M0 -6.72V-20.16M0 -23.939999999999998v-.5"/>
+  <path transform="rotate(157.5)" d="M0 -6.72V-16.38"/>
+  <path transform="rotate(180.0)" d="M0 -6.72V-20.16M0 -23.939999999999998v-.5"/>
+  <path transform="rotate(202.5)" d="M0 -6.72V-16.38"/>
+  <path transform="rotate(225.0)" d="M0 -6.72V-20.16M0 -23.939999999999998v-.5"/>
+  <path transform="rotate(247.5)" d="M0 -6.72V-16.38"/>
+  <path transform="rotate(270.0)" d="M0 -6.72V-20.16M0 -23.939999999999998v-.5"/>
+  <path transform="rotate(292.5)" d="M0 -6.72V-16.38"/>
+  <path transform="rotate(315.0)" d="M0 -6.72V-20.16M0 -23.939999999999998v-.5"/>
+  <path transform="rotate(337.5)" d="M0 -6.72V-16.38"/></g><g transform="translate(65 39)" stroke="#b8dcff" stroke-linecap="round" stroke-width="1.7">
+  <path transform="rotate(0.0)" d="M0 -4.16V-12.48M0 -14.819999999999999v-.5"/>
+  <path transform="rotate(36.0)" d="M0 -4.16V-10.14"/>
+  <path transform="rotate(72.0)" d="M0 -4.16V-12.48M0 -14.819999999999999v-.5"/>
+  <path transform="rotate(108.0)" d="M0 -4.16V-10.14"/>
+  <path transform="rotate(144.0)" d="M0 -4.16V-12.48M0 -14.819999999999999v-.5"/>
+  <path transform="rotate(180.0)" d="M0 -4.16V-10.14"/>
+  <path transform="rotate(216.0)" d="M0 -4.16V-12.48M0 -14.819999999999999v-.5"/>
+  <path transform="rotate(252.0)" d="M0 -4.16V-10.14"/>
+  <path transform="rotate(288.0)" d="M0 -4.16V-12.48M0 -14.819999999999999v-.5"/>
+  <path transform="rotate(324.0)" d="M0 -4.16V-10.14"/></g><path d="M30 39q0 11-7 19M60 48l-4 9" stroke="#ffe0a6" fill="none" stroke-width="1.4"/><path fill="#fff" d="M61 4q0 7 6 7-6 0-6 7 0-7-6-7 6 0 6-7"/><circle cx="7" cy="47" r="1.6" fill="#accfff"/></svg>

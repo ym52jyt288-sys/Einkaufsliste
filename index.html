@@ -405,62 +405,83 @@
   .testbericht .fehler { color: var(--danger); font-weight: 700; }
 
   /* Tannenwald, Weihnachten 2026 */
-  :root[data-tannenwald] {
+  :root[data-fest="wald"] {
     --accent: #155444; --accent-weich: #e1f1e9; --muted: #656b73;
-    --nacht: #103f35; --gruen: #1e5c4c; --papier: #fff;
+    --motiv: url("tannenwald.svg"); --nacht: #103f35; --gruen: #1e5c4c; --papier: #fff;
   }
-  :root[data-tannenwald="dunkel"] {
+  :root[data-fest="wald"][data-modus="dunkel"] {
     --accent: #90d7b6; --accent-weich: #19322e; --muted: #a3acb6;
     --nacht: #092d27; --gruen: #103f37; --papier: #19322e;
   }
-  [data-tannenwald] header {
+  [data-fest="wald"] header {
     background: url("sterne.svg") left env(safe-area-inset-top) / 176px 60px no-repeat,
       linear-gradient(130deg,var(--nacht),var(--gruen)) top / 100% calc(118px + env(safe-area-inset-top)) no-repeat var(--bg);
   }
-  [data-tannenwald] .kopfzeile { gap: 5px; }
-  [data-tannenwald] .kopfzeile .segment { background: #0a332c; margin-right: 5px; }
-  [data-tannenwald] .kopfzeile .segment button { color: #d3e6de; }
-  [data-tannenwald] .kopfzeile .segment button.an { background: #fbf5e6; color: #164d3f; }
-  [data-tannenwald] .kopfzeile .icon-btn, [data-tannenwald] .geteilt-kopf { color: #fff; }
-  [data-tannenwald] .kopfzeile .icon-btn:active { background: #ffffff26; }
-  [data-tannenwald] .geteilt-kopf small { color: #d3e6de; }
-  [data-tannenwald] .geteilt-kopf .zurueck { color: #fbf5e6; }
-  [data-tannenwald] .eingabe { background: var(--papier); }
-  [data-tannenwald] .eingabe:focus-within { outline: 2px solid #efc675; outline-offset: 1px; }
-  [data-tannenwald] .vorschlaege, [data-tannenwald] .chips { margin-top: 20px; }
-  [data-tannenwald] .chips-griff.zu { margin-top: 10px; }
-  [data-tannenwald] .erledigt .check svg { stroke: var(--accent-text); }
-  [data-tannenwald] .item .name { display: inline-block; max-width: 100%; vertical-align: top; }
-  [data-tannenwald] .item .rechts { max-width: 45%; text-align: right; overflow-wrap: anywhere; }
+  [data-fest] .kopfzeile { gap: 5px; }
+  [data-fest="wald"] .kopfzeile .segment { background: #0a332c; margin-right: 5px; }
+  [data-fest="wald"] .kopfzeile .segment button { color: #d3e6de; }
+  [data-fest="wald"] .kopfzeile .segment button.an { background: #fbf5e6; color: #164d3f; }
+  [data-fest] .kopfzeile .icon-btn, [data-fest] .geteilt-kopf { color: #fff; }
+  [data-fest] .kopfzeile .icon-btn:active { background: #ffffff26; }
+  [data-fest] .geteilt-kopf small { color: #d3e6de; }
+  [data-fest] .geteilt-kopf .zurueck { color: #fbf5e6; }
+  [data-fest="wald"] .eingabe { background: var(--papier); }
+  [data-fest] .eingabe:focus-within { outline: 2px solid #efc675; outline-offset: 1px; }
+  [data-fest="wald"] .vorschlaege, [data-fest="wald"] .chips { margin-top: 20px; }
+  [data-fest="wald"] .chips-griff.zu { margin-top: 10px; }
+  [data-fest] .erledigt .check svg { stroke: var(--accent-text); }
+  [data-fest] .item .name { display: inline-block; max-width: 100%; vertical-align: top; }
+  [data-fest] .item .rechts { max-width: 45%; text-align: right; overflow-wrap: anywhere; }
   @media (max-width: 380px) {
-    [data-tannenwald] .item { gap: 7px; }
-    [data-tannenwald] .item .rechts { max-width: 40%; }
+    [data-fest] .item { gap: 7px; }
+    [data-fest] .item .rechts { max-width: 40%; }
   }
   @media (max-width: 337px) {
-    [data-tannenwald] .kopfzeile { gap: 1px; }
-    [data-tannenwald] main { padding-inline: 12px; }
-    [data-tannenwald] .farbig .item { padding-left: 9px; }
-    [data-tannenwald] .item .rechts { max-width: 35%; font-size: 12px; }
-    [data-tannenwald] .item .txt { font-size: 16px; }
-    [data-tannenwald] #btnAbschluss { font-size: 15px; }
+    [data-fest] .kopfzeile { gap: 1px; }
+    [data-fest] main { padding-inline: 12px; }
+    [data-fest] .farbig .item { padding-left: 9px; }
+    [data-fest] .item .rechts { max-width: 35%; font-size: 12px; }
+    [data-fest] .item .txt { font-size: 16px; }
+    [data-fest] #btnAbschluss { font-size: 15px; }
   }
-  [data-tannenwald] .seiten-titel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  [data-tannenwald] .seiten-titel::after, [data-tannenwald] .leer::before {
+  [data-fest] .seiten-titel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  [data-fest] .seiten-titel::after, [data-fest] .leer::before {
     content: ""; pointer-events: none; width: 76px; height: 54px;
-    background: var(--nacht) url("tannenwald.svg") center bottom / 90% auto no-repeat;
+    background: var(--nacht) var(--motiv) center bottom / 90% auto no-repeat;
     border-radius: 50% 50% 10px 10px; box-shadow: inset 0 -3px var(--nacht);
   }
-  [data-tannenwald] .leer::before { display: block; width: 122px; height: 94px; margin: 0 auto 18px; }
+  [data-fest] .leer::before { display: block; width: 122px; height: 94px; margin: 0 auto 18px; }
   @media (min-width: 320px) {
-    [data-tannenwald] body:not(.geteilt-modus) .kopfzeile::after {
+    [data-fest] body:not(.geteilt-modus) .kopfzeile::after {
       content: ""; pointer-events: none; flex: 0 0 clamp(42px, 16vw, 75px); height: 48px; margin: 1px 0 -5px 3px;
-      background: url("tannenwald.svg") center / contain no-repeat;
+      background: var(--motiv) center / contain no-repeat;
     }
   }
   @media (min-width: 390px) {
-    [data-tannenwald="hell"]:lang(de) body:not(.geteilt-modus) #btnKarte[hidden] + #btnAbschluss {
+    [data-fest="wald"][data-modus="hell"]:lang(de) body:not(.geteilt-modus) #btnKarte[hidden] + #btnAbschluss {
       background: var(--accent) url("sterne.svg") right -77px center / 124px auto no-repeat;
     }
+  }
+
+  /* Mitternacht, Silvester 2026 */
+  :root[data-fest="nacht"] {
+    --motiv: url("mitternacht.svg"); --nacht: #1d3053;
+    --accent: #29446e; --accent-weich: #e8eef8; --muted: #656b73;
+    --himmel: linear-gradient(115deg,#101d36,#293e67);
+  }
+  :root[data-fest="nacht"][data-modus="dunkel"] {
+    --accent: #b4cffc; --accent-weich: #20304b; --muted: #a3acb6;
+    --himmel: linear-gradient(115deg,#0d1626,#1d3053);
+  }
+  [data-fest="nacht"] header { background: var(--himmel); }
+  [data-fest="nacht"] .kopfzeile .segment { background: #101c32; margin-right: 5px; }
+  [data-fest="nacht"] .kopfzeile .segment button { color: #e5edfc; }
+  [data-fest="nacht"] .kopfzeile .segment button.an { background: #ffe3ab; color: #1c2a43; }
+  [data-fest="nacht"] .eingabe { background: var(--bg); }
+  [data-fest="nacht"] .chip { background: #ffffff12; color: #edf3ff; border-color: #ffffff30; }
+  [data-fest="nacht"] .chips-griff { color: #dae6ff; }
+  [data-fest="nacht"] .leer::before, [data-fest="nacht"] .seiten-titel::after {
+    height: auto; aspect-ratio: 1; border-radius: 50%; background-size: 80%; background-position: center;
   }
 </style>
 </head>
@@ -516,7 +537,7 @@
 'use strict';
 
 // Versionsnummer, unten in den Einstellungen sichtbar. Bei jeder Änderung erhöhen – zusammen mit VERSION in sw.js.
-const APP_VERSION = 33;
+const APP_VERSION = 34;
 
 /* ============================================================
    Hilfsfunktionen
@@ -1255,28 +1276,34 @@ function legende(schema) {
 const aktuellesSchema = () => FARBSCHEMATA.find(f => f.id === S.einstellungen.farben.schema) || FARBSCHEMATA[0];
 const zf = abt => `--zf:var(--z-${abt}, var(--z-sonstiges))`;   // eigene Abteilungen: neutral wie Sonstiges
 
-// Einmalig vom 19. bis einschließlich 26. Dezember, auch offline und bei offener App.
-const WALD_START = Date.parse('2026-12-19T00:00:00+01:00');
-const WALD_ENDE = Date.parse('2026-12-27T00:00:00+01:00');
-const tannenwaldAktiv = jetzt => jetzt >= WALD_START && jetzt < WALD_ENDE;
-let waldTimer;
-function aktualisiereTannenwald() {
-  clearTimeout(waldTimer);
+// Einmalige Zeiträume in deutscher Ortszeit, auch offline und bei offener App.
+const feste = [
+  { name: 'wald', start: Date.parse('2026-12-19T00:00:00+01:00'), ende: Date.parse('2026-12-27T00:00:00+01:00') },
+  { name: 'nacht', start: Date.parse('2026-12-31T00:00:00+01:00'), ende: Date.parse('2027-01-01T00:00:00+01:00') }
+];
+const festAm = jetzt => feste.find(f => f.start <= jetzt && jetzt < f.ende)?.name;
+let festTimer;
+function aktualisiereFest() {
+  clearTimeout(festTimer);
   const jetzt = Date.now();
-  const root = document.documentElement;
-  if (tannenwaldAktiv(jetzt)) {
-    root.dataset.tannenwald = istDunkel() ? 'dunkel' : 'hell';
-    waldTimer = setTimeout(aktualisiereTannenwald, WALD_ENDE - jetzt);
+  const fest = festAm(jetzt);
+  const daten = document.documentElement.dataset;
+  if (fest) {
+    daten.fest = fest;
+    daten.modus = istDunkel() ? 'dunkel' : 'hell';
   } else {
-    delete root.dataset.tannenwald;
+    delete daten.fest;
+    delete daten.modus;
   }
+  const wechsel = feste.flatMap(f => [f.start, f.ende]).find(t => t > jetzt);
+  if (wechsel) festTimer = setTimeout(aktualisiereFest, Math.min(wechsel - jetzt, 2147483647));
 }
 
 function wendeDarstellungAn() {
   const e = S.einstellungen;
   const root = document.documentElement;
   if (e.thema === 'light' || e.thema === 'dark') root.dataset.theme = e.thema; else delete root.dataset.theme;
-  aktualisiereTannenwald();
+  aktualisiereFest();
   $('#themeFarbe').content = istDunkel() ? '#111214' : '#ffffff';
 
   const schema = aktuellesSchema();
@@ -4166,8 +4193,13 @@ async function selbsttest() {
   const ergebnisse = [];
   const pruefe = (titel, ist, soll) => ergebnisse.push({ titel, ok: JSON.stringify(ist) === JSON.stringify(soll), ist, soll });
 
-  pruefe('Tannenwald nur in der Weihnachtswoche 2026',
-    [WALD_START - 1, WALD_START, WALD_ENDE - 1, WALD_ENDE].map(tannenwaldAktiv), [false, true, true, false]);
+  for (const {name, start, ende} of feste) {
+    pruefe('Zeitgrenzen für ' + name, [start - 1, start, ende - 1, ende].map(festAm),
+      [undefined, name, name, undefined]);
+  }
+  pruefe('Mitternacht nur am 31.12.2026 (MEZ)',
+    ['2026-12-30T22:59:59Z','2026-12-30T23:00:00Z','2026-12-31T22:59:59Z','2026-12-31T23:00:00Z']
+      .map(t => festAm(Date.parse(t))), [undefined, 'nacht', 'nacht', undefined]);
 
   // Für den Test ohne gespeicherte Daten klassifizieren
   S.verlauf = {}; S.korrekturen = {}; S.liste = []; S.eans = {};
@@ -4786,8 +4818,8 @@ if (new URLSearchParams(location.search).has('test')) {
   ladeAlles();
   ladeSync();
   wendeDarstellungAn();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) aktualisiereTannenwald(); });
-  addEventListener('pageshow', aktualisiereTannenwald);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) aktualisiereFest(); });
+  addEventListener('pageshow', aktualisiereFest);
   render();
   linkAusAdresse();
   starteSyncZeitgeber();

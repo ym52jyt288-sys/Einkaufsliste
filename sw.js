@@ -1,7 +1,7 @@
 // Service Worker: hält die App offline verfügbar (z. B. bei schlechtem Empfang im Laden).
 // Bei jeder Änderung an den Dateien VERSION erhöhen, damit das iPhone die neue Fassung lädt (gleiche Zahl wie APP_VERSION in index.html).
-const VERSION = 'einkauf-33';
-const DATEIEN = ['./', 'index.html', 'katalog.js', 'sprache-en.js', 'sprache-fr.js', 'sprache-es.js', 'vendor/zxing.min.js', 'vendor/qrcode.min.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png', 'tannenwald.svg', 'sterne.svg'];
+const VERSION = 'einkauf-34';
+const DATEIEN = ['./', 'index.html', 'katalog.js', 'sprache-en.js', 'sprache-fr.js', 'sprache-es.js', 'vendor/zxing.min.js', 'vendor/qrcode.min.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png', 'tannenwald.svg', 'sterne.svg', 'mitternacht.svg'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' – am HTTP-Cache vorbei, sonst landen bis zu 10 Minuten alte Dateien im neuen Cache (GitHub Pages: max-age=600)
